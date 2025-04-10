@@ -1,6 +1,6 @@
 # Log EXtractor (LEX)
 
-LEX transforms Zeek, GCP, and NetFlow logs into structured CSV data for analysis or machine learning, with flexible field extraction and suspicion labeling—all in a fast, parallelized workflow. As part of the Scalable Packet Inspection Framework (SPIF), it bridges raw log data to downstream preprocessing and model training, making it ideal for network security analysts, IoT researchers, and cloud auditors.
+LEX transforms Zeek, GCP, and NetFlow logs into structured CSV data for analysis or machine learning, with flexible field extraction and suspicion labeling—all in a fast, parallelized workflow. As part of the Simplified Procedural Inference Framework (SPIF), it bridges raw log data to downstream preprocessing and model training, making it ideal for network security analysts, IoT researchers, and cloud auditors.
 
 ## Features
 - **Supported Log Types**: Processes Zeek (`.log`, `.labeled`), GCP (`.jsonl`), and NetFlow (`.csv`) logs.
@@ -24,14 +24,14 @@ LEX transforms Zeek, GCP, and NetFlow logs into structured CSV data for analysis
 1. Place `cxxopts.hpp` and `json.hpp` in the project directory.
 2. Compile:
    ```bash
-   g++ -std=c++17 -I. main.cpp logslice.cpp -o log_slicer -pthread
+   g++ -std=c++17 -I. main.cpp logslice.cpp -o LEX -pthread
    ```
-3. Output: `log_slicer` (Linux) or `log_slicer.exe` (Windows).
+3. Output: `LEX` (Linux) or `LEX.exe` (Windows).
 
 ## Usage
 
 ```
-log_slicer [options]
+LEX [options]
 ```
 
 ### Options
@@ -118,7 +118,7 @@ A JSON file customizes suspicion criteria. Without a profile, defaults apply unl
 
 ### 1. Profile Available Fields
 ```bash
-log_slicer -i logs/zeek -t zeek -p
+LEX -i logs/zeek -t zeek -p
 ```
 **Output**:
 ```
@@ -131,7 +131,7 @@ Available fields:
 
 ### 2. Basic Extraction (Zeek)
 ```bash
-log_slicer -i logs/zeek -t zeek -o zeek.csv --ts --duration
+LEX -i logs/zeek -t zeek -o zeek.csv --ts --duration
 ```
 **Output**: `zeek.csv`
 ```
@@ -142,7 +142,7 @@ ts,duration
 
 ### 3. Extraction with Labeling (GCP)
 ```bash
-log_slicer -i logs/gcp -t gcp -o gcp.csv --protoPayload.methodName --authenticationInfo.principalEmail
+LEX -i logs/gcp -t gcp -o gcp.csv --protoPayload.methodName --authenticationInfo.principalEmail
 ```
 **Output**: `gcp.csv`
 ```
@@ -153,7 +153,7 @@ google.cloud.storage.v1.ListBuckets,user@org.com,0
 
 ### 4. NetFlow with Aggregation and Custom Profile
 ```bash
-log_slicer -i logs/netflow -t netflow -o netflow -a port -f profile.json --srcaddr --dstport --doctets
+LEX -i logs/netflow -t netflow -o netflow -a port -f profile.json --srcaddr --dstport --doctets
 ```
 **Output**: `netflow/flow1_features.csv`
 ```
@@ -165,7 +165,7 @@ srcaddr,dstport,doctets,label
 ## SPIF Integration
 
 LEX fits into the SPIF pipeline:
-1. **Extract**: Use `pcap_extractor` for packets or LEX for logs.
+1. **Extract**: Use `TEX` for packets or LEX for logs.
 2. **Preprocess**: Convert CSVs to `.npy` with `zeek_preprocessor`.
 3. **Train**: Feed `.npy` files to `Train_XGB.py` for model training.
 

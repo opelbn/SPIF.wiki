@@ -31,11 +31,11 @@ Whether you’re debugging network issues, analyzing protocol behavior, or hunti
 ### Build
 - **Linux/macOS**:
   ```bash
-  g++ -o pcap_extractor pcap_extractor.cpp -lpcap
+  g++ -o TEX TEX.cpp -lpcap
   ```
 - **Windows (MSVC)**:
   ```bash
-  cl pcap_extractor.cpp -I. -link ws2_32.lib wpcap.lib
+  cl TEX.cpp -I. -link ws2_32.lib wpcap.lib
   ```
 - **Note**: Ensure Npcap’s `wpcap.lib` is in your library path on Windows.
 
@@ -43,11 +43,11 @@ Whether you’re debugging network issues, analyzing protocol behavior, or hunti
 
 Basic syntax:
 ```bash
-pcap_extractor --in <pcap_file> --out <csv_file> [options]
+TEX --in <pcap_file> --out <csv_file> [options]
 ```
 Or for live capture:
 ```bash
-pcap_extractor --live <interface> --out <csv_file> [options]
+TEX --live <interface> --out <csv_file> [options]
 ```
 
 ### Command-Line Options
@@ -151,7 +151,7 @@ JSON profiles configure features and filters, ideal for complex setups.
 
 ### Example
 ```bash
-./pcap_extractor --in test.pcap --out output.csv --profile modbus.json
+./TEX --in test.pcap --out output.csv --profile modbus.json
 ```
 
 ## Suspicion Profiles
@@ -171,14 +171,14 @@ Suspicion profiles label packets (0 or 1) for anomaly detection.
 
 ### Example
 ```bash
-./pcap_extractor --in test.pcap --out output.csv --profile modbus.json --label suspicion.json
+./TEX --in test.pcap --out output.csv --profile modbus.json --label suspicion.json
 ```
 
 ## Examples
 
 ### 1. Basic Extraction
 ```bash
-./pcap_extractor --in test.pcap --out output.csv --features packetsize,srcip
+./TEX --in test.pcap --out output.csv --features packetsize,srcip
 ```
 **Output**: `output.csv`
 ```
@@ -189,7 +189,7 @@ packetsize,srcip
 
 ### 2. Custom Payload Extraction
 ```bash
-./pcap_extractor --in test.pcap --out output.csv --features packetsize,my_field --bpf my_field=payload[4:2] --bpf_pre_filter "tcp port 1234"
+./TEX --in test.pcap --out output.csv --features packetsize,my_field --bpf my_field=payload[4:2] --bpf_pre_filter "tcp port 1234"
 ```
 **Output**: `output.csv`
 ```
@@ -199,7 +199,7 @@ packetsize,my_field
 
 ### 3. Modbus Analysis with Labeling
 ```bash
-./pcap_extractor --in test.pcap --out output.csv --profile modbus.json --label suspicion.json
+./TEX --in test.pcap --out output.csv --profile modbus.json --label suspicion.json
 ```
 **Output**: `output.csv`
 ```
@@ -209,7 +209,7 @@ packetsize,dstport,modbus_tid,label
 
 ### 4. Live Capture
 ```bash
-./pcap_extractor --live eth0 --out output.csv --features packetsize,timestamp --time_limit 10
+./TEX --live eth0 --out output.csv --features packetsize,timestamp --time_limit 10
 ```
 **Output**: Captures for 10 seconds.
 
